@@ -1,0 +1,1 @@
+const fs=require('node:fs'); fs.mkdirSync('dist',{recursive:true}); const read=f=>fs.readFileSync('src/'+f,'utf8'); fs.writeFileSync('dist/index.html',read('index.html').replace('/*STYLE*/',()=>read('style.css')).replace('/*SCRIPT*/',()=>['core.js','model.js','app.js'].map(read).join('\n')));
